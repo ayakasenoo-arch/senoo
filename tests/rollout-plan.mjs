@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import {branchSlug,parseCSV,csvField,planFor,toCSV} from '../scripts/rollout-plan.mjs';
+assert.match(branchSlug('関西企業支部'),/^we-ren-[a-z0-9-]+$/);
+assert.notEqual(branchSlug('関西企業支部'),branchSlug('東京企業支部'));
+assert.deepEqual(parseCSV('支部名,メモ\r\n"北,エリア","引用""有"""\r\n'),[['支部名','メモ'],['北,エリア','引用"有"']]);
+assert.throws(()=>parseCSV('"abc'));
+assert.equal(csvField('=1+1'),"'=1+1");
+assert.throws(()=>planFor(['同じ支部','同じ支部']));
+assert.throws(()=>planFor(['']));
+const plan=planFor(['関西企業支部','東京企業支部'],'https://github.com/example/example');
+assert.equal(plan.length,2);assert.ok(plan[0].link.startsWith('https://deploy.workers.cloudflare.com/'));
+assert.ok(plan.every(r=>r.go==='NO-GO'&&r.approved==='未承認'));
+const csv=toCSV(plan);
+assert.ok(csv.includes('東京企業支部')&&csv.includes('NO-GO'));
+assert.ok(!csv.includes('ADMIN_PASSWORD')&&!csv.includes('SESSION_SECRET'));
+console.log('全国展開管理表: 日本語支部名、一意Worker/D1、CSV安全性、最初からNO-GO: PASS');

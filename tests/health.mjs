@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import worker from '../src/worker.js';
+const request=new Request('https://new-branch.example/api/health');
+const absent=await worker.fetch(request,{});
+assert.equal(absent.status,503);assert.equal((await absent.json()).worker,true);
+const db={prepare(){return {first:async()=>({name:'app_state'})}}};
+const live=await worker.fetch(request,{DB:db,ASSETS:{fetch:async()=>new Response('ok')}});
+assert.equal(live.status,200);assert.equal((await live.json()).ready,true);
+const noTables=await worker.fetch(request,{DB:{prepare(){return {first:async()=>null}}}});
+assert.equal(noTables.status,503);
+console.log('公開ヘルスチェック: DB未作成なら準備中、初期化済みなら正常: PASS');

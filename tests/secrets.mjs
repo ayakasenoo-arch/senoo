@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import {authReady,strongSecret} from '../src/secrets.js';
+const good={ADMIN_PASSWORD:'c!mM4q4Z_$b2J?0x',DESIGN_APPROVAL_PASSWORD:'D8B!hY29_kQ3rK5+',SESSION_SECRET:'rW9/C5k6BfXy!8Nhz4+u3Kp1sS0m2cQ?'};
+assert.equal(authReady(good),true);
+assert.equal(authReady({...good,ADMIN_PASSWORD:'CHANGE_ME_TO_A_UNIQUE_STRONG_PASSWORD'}),false);
+assert.equal(authReady({...good,SESSION_SECRET:'CHANGE_ME_TO_A_RANDOM_SECRET_OF_32_OR_MORE_CHARACTERS'}),false);
+assert.equal(authReady({...good,ADMIN_PASSWORD:'1234'}),false);
+assert.equal(authReady({...good,ADMIN_PASSWORD:'a'.repeat(32)}),false);
+assert.equal(authReady({...good,DESIGN_APPROVAL_PASSWORD:good.ADMIN_PASSWORD}),false);
+assert.equal(strongSecret('random enough but short',16),true);
+console.log('Secretサンプル値・使い回し・短すぎるパスワードの拒否: PASS');

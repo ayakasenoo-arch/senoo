@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import {validateChatGPTPlan,chatGPTPreview} from '../src/nationwide.js';
+const base={branchName:'試験支部',term:'2027春',activityStart:'2027-01-01',activityEnd:'2027-03-31',analysisStart:'2026-12-31',goal:30,vision:'未来を拓く',started:true};
+const plan={format:'we-rensetsu-chatgpt-ops-v1',action:'update-branch',changes:{goal:40}};
+const preview=chatGPTPreview(plan,base,null);assert.equal(preview.after.goal,40);assert.equal(preview.after.started,true);assert.equal(preview.before.goal,30);
+assert.throws(()=>validateChatGPTPlan({...plan,action:'delete-students'}));
+assert.throws(()=>validateChatGPTPlan({...plan,changes:{studentName:'sample'}}));
+assert.throws(()=>validateChatGPTPlan({...plan,changes:{ADMIN_PASSWORD:'secret'}}));
+assert.throws(()=>validateChatGPTPlan({...plan,changes:{goal:40,started:false}}));
+assert.throws(()=>validateChatGPTPlan({...plan,changes:{goal:40},extra:'x'}));
+const t=chatGPTPreview({format:'we-rensetsu-chatgpt-ops-v1',action:'update-theme-draft',changes:{siteName:'星の旅'}},base,{siteName:'旧テーマ',symbol:'🌟',stageNames:['a','b','c','d','e','f','g','h','i','j']});
+assert.equal(t.after.siteName,'星の旅');assert.equal(t.before.siteName,'旧テーマ');assert.equal(t.after.stageNames.length,10);
+assert.throws(()=>chatGPTPreview({format:'we-rensetsu-chatgpt-ops-v1',action:'update-theme-draft',changes:{primary:'orange'}},base,{}));
+console.log('PASS ChatGPT operation plan validation (no student/secret/write without explicit approval)');

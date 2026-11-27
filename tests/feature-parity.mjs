@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+const old=JSON.parse(fs.readFileSync(new URL('../docs/baseline-ui-and-api.json',import.meta.url),'utf8'));
+const html=fs.readFileSync(new URL('../public/index.html',import.meta.url),'utf8');
+const worker=fs.readFileSync(new URL('../src/worker.js',import.meta.url),'utf8');
+const ids=new Set([...html.matchAll(/<(?:button|input|div|select|section|textarea|form|span|a)\b[^>]*?\bid="([^"]+)/g)].map(m=>m[1]));
+const absent=old.main_ui_ids.filter(x=>!ids.has(x));
+assert.deepEqual(absent,[],`元版のUI操作要素が欠けています: ${absent.join(',')}`);
+const exact=new Set([...worker.matchAll(/(?:path|url\.pathname)\s*===\s*['"]([^'"]+)['"]/g)].map(m=>m[1]));
+const prefix=new Set([...worker.matchAll(/path\.startsWith\(['"]([^'"]+)['"]\)/g)].map(m=>m[1]));
+assert.deepEqual(old.api_exact_routes.filter(x=>!exact.has(x)),[]);
+assert.deepEqual(old.api_prefix_routes.filter(x=>!prefix.has(x)),[]);
+console.log(`元のWe蓮説の主要UI要素${old.main_ui_ids.length}件・APIルート${old.api_exact_routes.length+old.api_prefix_routes.length}件の構造継承: PASS`);

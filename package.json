@@ -1,0 +1,38 @@
+{
+  "name": "we-rensetsu-nationwide",
+  "version": "1.4.3",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "check": "node --check src/worker.js && node --check src/nationwide.js && node --check src/user-errors.js && node tests/student-only.mjs && node tests/historical-cutover.mjs && node tests/strategy.mjs && node tests/nationwide.mjs && node tests/public-privacy.mjs && node tests/chatgpt-ops.mjs && node tests/deploy-plan.mjs && node tests/secrets.mjs && node tests/health.mjs && node tests/feature-parity.mjs && node tests/branch-isolation.mjs && node tests/worker-error-privacy.mjs && node tests/browser-syntax.mjs && node tests/share-link.mjs && node tests/rollout-plan.mjs && node tests/audit-installed.mjs && node tests/fresh-branch-ui.mjs",
+    "db:local": "wrangler d1 migrations apply DB --local",
+    "db:remote": "wrangler d1 migrations apply DB --remote",
+    "deploy": "node scripts/deploy.mjs",
+    "deploy:plan": "node scripts/deploy.mjs --plan",
+    "release:audit": "node scripts/release-audit.mjs",
+    "smoke:remote": "node scripts/smoke-urls.mjs",
+    "share:link": "node scripts/create-share-link.mjs",
+    "smoke:two": "node scripts/smoke-two.mjs",
+    "rollout:plan": "node scripts/rollout-plan.mjs",
+    "release:audit:template": "node scripts/release-audit.mjs --template",
+    "check:fast": "node scripts/quick-check.mjs",
+    "branch:quickstart": "node scripts/branch-quickstart.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  },
+  "cloudflare": {
+    "bindings": {
+      "ADMIN_PASSWORD": {
+        "description": "管理者用パスワード（16文字以上）。必ず支部ごとに異なる強力な値にしてください。"
+      },
+      "DESIGN_APPROVAL_PASSWORD": {
+        "description": "Vision編集・承認用の別の強力なパスワード（16文字以上）。管理者用パスワードと異なる値にしてください。"
+      },
+      "SESSION_SECRET": {
+        "description": "32文字以上のランダムな秘密文字列。初回導入時に作成し、他のSecretと同じ値を使用しないでください。"
+      }
+    }
+  }
+}

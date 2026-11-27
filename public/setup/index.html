@@ -1,0 +1,16 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>初回導入｜全国版We蓮説</title><link rel="stylesheet" href="/nationwide.css"></head>
+<body class="nw-app"><main class="nw-shell">
+<header class="nw-top"><div><div class="nw-pill">全国版 ｜ セットアップ</div><h1>あなたの支部のWe蓮説を始める</h1><p class="nw-muted">関西版の実データは使いません。初回設定が完了するまで公開ホームは稼働しません。</p></div><nav><a href="/chatgpt/">ChatGPTで設定を作る</a>　<a href="/">公開ホーム</a></nav></header>
+<div id="message" class="nw-status" hidden></div>
+<section class="nw-card" id="gate"><h2>1. 管理者認証</h2><p>Cloudflareで設定した共通管理パスワードと、デザイン承認用パスワードを使用します。</p>
+<div class="nw-grid"><div class="nw-field"><label for="actor">担当者名（操作履歴用）</label><input id="actor" autocomplete="name" maxlength="30" placeholder="例：支部責任者"></div><div class="nw-field"><label for="adminPassword">共通管理パスワード</label><input id="adminPassword" type="password" autocomplete="current-password"></div><div class="nw-field"><label for="designerPassword">デザイン承認パスワード</label><input id="designerPassword" type="password" autocomplete="off"></div></div>
+<button id="login">認証して設定を開始</button></section>
+<section class="nw-card nw-hidden" id="profileCard"><h2>2. 支部・活動期・Vision</h2><p class="nw-muted">週次KPIは従来どおり木曜〜水曜。累計目標は新しい支部設定から反映されます。</p>
+<div class="nw-row"><button id="applyPreset" type="button" class="secondary">試験運用の共通設定を入力</button><span class="nw-muted">保存前に支部ごとに確認・変更できます。</span></div>
+<div class="nw-grid"><div class="nw-field"><label for="branchName">支部名 *</label><input id="branchName" maxlength="60" placeholder="例：関東企業支部"></div><div class="nw-field"><label for="term">活動期 *</label><input id="term" maxlength="50" placeholder="例：2027年春期"></div><div class="nw-field"><label for="activityStart">活動開始日 *</label><input id="activityStart" type="date"></div><div class="nw-field"><label for="activityEnd">活動終了日 *</label><input id="activityEnd" type="date"></div><div class="nw-field"><label for="goal">累計誘致目標（人） *</label><input id="goal" type="number" min="1" max="1000000" value="63"></div><div class="nw-field"><label for="analysisStart">週次AI分析開始日（木曜）</label><input id="analysisStart" type="date"><small class="nw-muted">未入力なら活動開始日が属する木曜から</small></div></div>
+<div class="nw-field"><label for="vision">支部のVision *</label><textarea id="vision" maxlength="2500" placeholder="大切にしたいこと、目指す組織の姿、象徴する言葉など"></textarea></div>
+<div class="nw-row"><button id="saveProfile">支部情報を保存</button><a href="/studio/">Visionデザインを設定</a></div>
+</section>
+<section class="nw-card nw-hidden" id="checkCard"><h2>3. 運用前の確認</h2><p>支部設定と公開済みデザインが揃うと開始できます。開始後の実績は学生管理に登録した情報から計算します。</p>
+<ul id="checklist" class="nw-list"></ul><h3>サーバー自動診断</h3><ul id="diagnostics" class="nw-list"></ul><button id="checkAgain" class="secondary" type="button">再診断する</button><button id="start" disabled>最終確認して運用開始</button><p class="nw-subtle">運用開始してもCloudflareへのデプロイや公開作業は自動実行されません。この操作はすでに導入済みのWorkerでサイト公開を有効化するものです。</p></section>
+</main><script type="module" src="/setup/setup.js"></script></body></html>

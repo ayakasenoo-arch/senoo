@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import worker from '../src/worker.js';
+const marker='PRIVATE_MEMBER_SHOULD_NOT_LEAK';
+const data={members:[{id:'test-member',name:marker,active:true,weekly:{}}],weeks:{'2026-11-19':{goal:5}},selectedWeek:'2026-11-19',isSample:false,targetDate:null,audit:[{text:'PRIVATE_ACTIVITY'}]};
+const settings=new Map([['profile',{value:JSON.stringify({branchName:'テスト支部',term:'春期',goal:30,activityStart:'2026-11-19',activityEnd:'2027-03-01',analysisStart:'2026-11-19',vision:'テスト',started:true}),version:1}],['published_theme',{value:JSON.stringify({siteName:'テスト',symbol:'🌱',primary:'#111111',accent:'#dddddd',background:'#ffffff',font:'serif',stageNames:Array(10).fill('一歩')}),version:1}]]);
+const env={DB:{prepare(sql){let a=[];return {bind(...v){a=v;return this},async first(){if(sql.includes('FROM branch_settings'))return settings.get(a[0])||null;if(sql.includes('FROM app_state'))return {revision:10,data:JSON.stringify(data)};return null},async all(){return {results:[]}},async run(){return {meta:{changes:0}}}}}},ASSETS:{fetch:async()=>new Response('ok')}};
+const unauth=await worker.fetch(new Request('https://branch.example/api/state'),env);assert.equal(unauth.status,200);
+const text=await unauth.text();assert.ok(!text.includes(marker),'member names cannot leak');assert.ok(!text.includes('PRIVATE_ACTIVITY'),'member edit history cannot leak');assert.ok(!text.includes('autoInvites'),'per-member invite data cannot leak');
+const body=JSON.parse(text);assert.deepEqual(body.data.members,[]);assert.equal(body.data.weeks['2026-11-19'].goal,5);
+const publicInfo=await (await worker.fetch(new Request('https://branch.example/api/public'),env)).json();assert.equal(publicInfo.branchName,'テスト支部');assert.ok(!JSON.stringify(publicInfo).includes(marker));
+const student=await worker.fetch(new Request('https://branch.example/api/students'),env);assert.equal(student.status,401);
+console.log('Public data isolation: no member names, edit history, private counts or student records exposed: PASS');
