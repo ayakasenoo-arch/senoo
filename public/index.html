@@ -615,6 +615,60 @@ body:before{opacity:.33;filter:sepia(.3)}
 @media(max-width:740px){.strategy-grid,.strategy-data{grid-template-columns:1fr}}
 </style>
 <link rel="stylesheet" href="/nationwide.css"><script defer src="/nationwide-theme.js"></script>
+<script>
+  if (location.hostname === 'senoo.ayaka-senoo.workers.dev') {
+    document.documentElement.dataset.applause = 'pending';
+  }
+</script>
+<style>
+html[data-applause="pending"] body { visibility:hidden }
+html[data-applause="pending"] #brandIntro,html[data-applause="active"] #brandIntro { display:none!important }
+html[data-applause="active"] {
+  color-scheme:dark; --stage-black:#100e0d; --stage-panel:#1c1816; --stage-gold:#ebcfa0; --stage-white:#f9f2e8; --stage-muted:#c9bbac; --stage-line:#64513a;
+}
+html[data-applause="active"] body {
+  --nw-bg:var(--stage-black); --nw-primary:var(--stage-gold);
+  --nw-accent:var(--stage-gold); --nw-font:"Yu Mincho","Hiragino Mincho ProN",serif;
+  --bg:var(--stage-black); --paper:var(--stage-panel); --ink:var(--stage-white);
+  --green:var(--stage-gold); --rose:var(--stage-gold); --line:var(--stage-line);
+  background:var(--stage-black); color:var(--stage-white)
+}
+html[data-applause="active"] body::before { content:none }
+html[data-applause="active"] :is(.mobile-tabs,.week-nav,.pace-strip) { background:var(--stage-panel);border-color:var(--stage-line);box-shadow:none }
+html[data-applause="active"] :is(.mobile-tabs a,.mobile-tabs button,.week-nav span,#disclaimerMode,#inviteBreakdown) { color:var(--stage-muted)!important }
+html[data-applause="active"] .editbutton {color:var(--stage-black)}
+html[data-applause="active"] .seal {transform:none;border:1px solid var(--stage-line);font-weight:700}
+html[data-applause="active"] :is(.smallcaps,.week-focus) .smallcaps::before,
+html[data-applause="active"] .smallcaps::before { content:none }
+html[data-applause="active"] .disclaimer { border-color:var(--stage-line) }
+html[data-applause="active"] :is(.topbar,.week-card,.stat,.overall-panel,.pond,.detail,.celebration-card,#analysisGate,#history table,footer) { background:var(--stage-panel);color:var(--stage-white);border-color:var(--stage-line);box-shadow:none }
+html[data-applause="active"] .topbar { background:#141110 }
+html[data-applause="active"] :is(.brandname,.section-head h2,.overall-big strong,.week-number strong,.stat strong,.stage-label,.lotus-name,.lotus-value,.celebration-seal) { color:var(--stage-gold);text-shadow:none }
+html[data-applause="active"] :is(.brandsub,.smallcaps,.section-head p,.bar-caption,.overall-note,.stat .label,.stat small,.pond-help,.pond-empty p,.lotus-value small,.disclaimer,.navbar a,footer,.detail p) { color:var(--stage-muted) }
+html[data-applause="active"] .vision { min-height:clamp(330px,48vw,560px);display:flex;flex-direction:column;justify-content:space-between;position:relative;isolation:isolate;overflow:hidden;background:#171210;color:var(--stage-white);border:1px solid var(--stage-line) }
+html[data-applause="active"] #nwHeroArt { position:absolute;inset:0!important;width:100%;height:100%;z-index:-1;border:0;opacity:1;background:radial-gradient(ellipse at 60% 82%,#eeca725c,transparent 38%),conic-gradient(from 151deg at 67% -6%,transparent 0deg,#f7d99935 10deg,#f7d99966 20deg,#f7d9992b 30deg,transparent 45deg),repeating-linear-gradient(90deg,#110d0d 0%,#291b19 5%,#130e0e 10%)!important }
+html[data-applause="active"] #nwHeroArt::before { content:'';position:absolute;inset:0;background:linear-gradient(0deg,#110d0df7 0%,transparent 67%),radial-gradient(ellipse at center,transparent 25%,#100e0dbd); }
+html[data-applause="active"] :is(#nwHeroArt::after,.nw-hero-symbol,.lotus-person::before,.lotus-person::after,.overall-pond::before,.overall-pond::after) { display:none }
+html[data-applause="active"] .vision-heading { position:relative;inset:auto;padding:clamp(20px,4vw,46px);color:var(--stage-gold);border:0;background:none }
+html[data-applause="active"] .vision-footer { position:relative;inset:auto;gap:20px;padding:clamp(20px,4vw,46px);background:none;color:var(--stage-white);border:0 }
+html[data-applause="active"] .vision-footer h1 { color:var(--stage-gold);font:700 clamp(48px,9vw,118px)/1.1 "Yu Mincho","Hiragino Mincho ProN",serif;letter-spacing:.04em }
+html[data-applause="active"] .vision-footer h1 small { color:var(--stage-white);font:500 clamp(15px,2vw,22px)/1.6 sans-serif;letter-spacing:.06em }
+html[data-applause="active"] :is(.vision-edition,.vision-enter,.nw-private-link,.editbutton,.week-nav button) { color:var(--stage-gold);border-color:var(--stage-line);background:#211a15 }
+html[data-applause="active"] :focus-visible { outline:2px solid var(--stage-gold);outline-offset:3px }
+html[data-applause="active"] :is(.overall-pond,.pond,.weekly-art,.week-art) { background:radial-gradient(ellipse at 50% 30%,#473521,#191412 68%);border-color:var(--stage-line) }
+html[data-applause="active"] :is(.lotus-name,.stage-label) { background:#201914;border-color:var(--stage-line) }
+html[data-applause="active"] :is(.bar>span,.stage.grown,.seal) { background:var(--stage-gold);color:var(--stage-black) }
+html[data-applause="active"] .applause-meter { display:flex;align-items:end;justify-content:center;gap:clamp(4px,1vw,9px);height:76px;padding:10px;color:var(--stage-gold) }
+html[data-applause="active"] .applause-meter i { display:block;width:8px;height:var(--beam);border:1px solid #987853;border-radius:10px;background:#624d36 }
+html[data-applause="active"] .applause-meter i.on { background:var(--stage-gold);box-shadow:0 0 16px #ebcfa06b }
+html[data-applause="active"] #overallLotus .applause-meter { height:130px;transform:scale(1.25) }
+html[data-applause="active"] :is(.week-focus,.week-card-top,.stage,.week-won,.status) {background:#211a15;color:var(--stage-white);border-color:var(--stage-line)}
+html[data-applause="active"] :is(.week-remaining,.week-count span,.week-label) {color:var(--stage-muted)}
+html[data-applause="active"] .celebration { background:#090706dc }
+html[data-applause="active"] .petal-fall { border-radius:1px;background:var(--stage-gold);width:6px;height:12px }
+@media(max-width:750px) { html[data-applause="active"] .vision-footer { flex-wrap:wrap } }
+@media(prefers-reduced-motion:reduce) { html[data-applause="active"] .petal-fall { display:none } }
+</style>
 </head>
 <body><div class="intro-layer" id="brandIntro" role="dialog" aria-modal="true" aria-label="We蓮説 オープニング">
   <div class="intro-art" role="img" aria-label="和紙に描かれた蓮と支部のVision"></div>
@@ -714,7 +768,37 @@ const sumAll=(d=data)=>serverMode?Object.values(studentWeekTotals).reduce((sum,n
 const pct=(value,goal)=>goal>0?Math.min(100,Math.round(value/goal*100)):0;
 const stage=(value,goal,steps)=>Math.min(steps,Math.floor(Math.min(goal,value)/goal*steps));
 const won=(d,w)=>{const g=weekData(w,d).goal;return g!=null&&g>0&&sumWeek(w,d)>=g};
-function lotusSVG(progress,max=5,large=false){if(window.WE_THEME?.symbol)return `<div class="nw-person-symbol" aria-label="${Math.min(max,Math.max(0,Math.trunc(progress)))} / ${max} 段階">${esc(window.WE_THEME.symbol)}</div>`;let count=Math.min(max,Math.max(0,Math.trunc(progress)));const maxAngles=max===5?[0,-32,32,-62,62]:[0,-20,20,-40,40,-63,63,-10,10,0];
+function applauseActive(){
+ return document.documentElement.dataset.applause==='active';
+}
+function applauseMeter(progress,max){
+ const count=Math.min(max,Math.max(0,Math.trunc(progress)));
+ return `<div class="applause-meter" role="img" aria-label="${count} / ${max} 段階">${Array.from({length:max},(_,i)=>`<i class="${i<count?'on':''}" style="--beam:${31+Math.round(65*Math.sin(Math.PI*(i+.5)/max))}%"></i>`).join('')}</div>`;
+}
+function applyApplauseHome(b){
+ const root=document.documentElement;
+ if(root.dataset.applause!=='pending')return;
+ if(b.branchName?.trim()!=='広島企業支部'||b.theme?.siteName?.trim()!=='拍手喝采'){
+  delete root.dataset.applause;
+  return;
+ }
+ root.dataset.applause='active';
+ $('brandIntro')?.remove();
+ const update=(selector,value)=>document.querySelector(selector).textContent=value;
+ document.querySelector('.brand').setAttribute('aria-label','拍手喝采 トップ');
+ document.querySelector('#nwHeroArt').setAttribute('aria-label','舞台を照らすスポットライト');
+ $('milestones').setAttribute('aria-label','支部の進捗10段階');
+ update('.seal','拍');
+ update('#weeklyBanner > span','✦');
+ update('.vision-footer h1 small','一人ひとりの挑戦に、拍手を。');
+ update('.navbar a[href="#overall"]','支部の成長');
+ update('#overall .section-head .smallcaps','TEAM PROGRESS');
+ update('#pond .section-head .smallcaps','MEMBER PROGRESS');
+ update('.pond-watermark',b.branchName);
+ update('.pond-help','名前をタップすると、学生管理から自動反映した個人実績（メール経由を除く）と週別記録を確認できます。');
+ $('footerSite').nextSibling.textContent='　';
+}
+function lotusSVG(progress,max=5,large=false){if(applauseActive())return applauseMeter(progress,max);if(window.WE_THEME?.symbol)return `<div class="nw-person-symbol" aria-label="${Math.min(max,Math.max(0,Math.trunc(progress)))} / ${max} 段階">${esc(window.WE_THEME.symbol)}</div>`;let count=Math.min(max,Math.max(0,Math.trunc(progress)));const maxAngles=max===5?[0,-32,32,-62,62]:[0,-20,20,-40,40,-63,63,-10,10,0];
  let petals='';const base=max===5?1:0.77;for(let i=0;i<count;i++){const angle=maxAngles[i];const sc=max===5?1:(i>6?.9:1);const fill=(i%3===1?'#e4d0c4':i%3===2?'#f0dfd5':'#d9bdb6');petals+=`<path class="flower-petal ${i===count-1?'last-petal':''}" d="M140 141 C117 122 110 91 140 50 C170 91 163 122 140 141Z" fill="${fill}" stroke="#9a837b" stroke-width="1.25" opacity="${base+.1*(i/count)}" transform="rotate(${angle} 140 141) scale(${sc})"/>`}
  const bud=`<path d="M140 146 C118 134 123 106 140 95 C157 106 162 134 140 146Z" fill="#d7bcb3" stroke="#ad8e88" stroke-width="1.7"/><path d="M140 98 Q133 127 140 141" fill="none" stroke="#eee0d0" stroke-width="1.7"/>`;
  const center=count>0?`<ellipse cx="140" cy="143" rx="12" ry="7" fill="#e5cf9e"/><circle cx="136" cy="143" r="1.7" fill="#bf9e64"/><circle cx="143" cy="144" r="1.7" fill="#bf9e64"/>`:'';
@@ -735,8 +819,8 @@ function renderOverall(){const actual=sumAll(),s=stage(actual,TARGET,10);$('tota
  const levels=window.WE_THEME?.stageNames||[];const nextTarget=s>=10?TARGET:Math.ceil(TARGET*(s+1)/10);
  const currentName=s===0?'スタート':(levels[s-1]||`第${s}段階`),nextName=s>=10?'達成':(levels[s]||`第${s+1}段階`);
  $('totalRemaining').textContent=actual>=TARGET?`${TARGET}人達成！ ${currentName}`:`現在：${currentName} / 次：${nextName}（あと${Math.max(0,nextTarget-actual)}人）`;
- $('overallLotus').innerHTML=lotusSVG(s,10,true);$('overallStageNote').textContent=window.WE_THEME?.stageNames?.[Math.max(s-1,0)]|| (s===10?'目標達成！':s>=5?'一歩ずつ、前へ。':'ここから、はじまる。');if(window.WE_THEME?.symbol)$('overallLotus').innerHTML=`<span class="nw-goal-symbol" aria-hidden="true">${esc(window.WE_THEME.symbol)}</span>`;
- $('milestones').innerHTML=Array.from({length:10},(_,i)=>{const threshold=Math.ceil(TARGET*(i+1)/10);return `<div class="stage ${i<s?'grown':''}"><b>${i<s?'❀':'○'}</b>${threshold}人</div>`}).join('');
+ $('overallLotus').innerHTML=lotusSVG(s,10,true);$('overallStageNote').textContent=window.WE_THEME?.stageNames?.[Math.max(s-1,0)]|| (s===10?'目標達成！':s>=5?'一歩ずつ、前へ。':'ここから、はじまる。');if(applauseActive())$('overallStageNote').textContent=s===10?'目標達成、おめでとうございます。':s===0?'ここから、幕が上がる。':`目標へ、${s}段階目。`;else if(window.WE_THEME?.symbol)$('overallLotus').innerHTML=`<span class="nw-goal-symbol" aria-hidden="true">${esc(window.WE_THEME.symbol)}</span>`;
+ $('milestones').innerHTML=Array.from({length:10},(_,i)=>{const threshold=Math.ceil(TARGET*(i+1)/10);return `<div class="stage ${i<s?'grown':''}"><b>${i<s?(applauseActive()?'✦':'❀'):'○'}</b>${threshold}人</div>`}).join('');
 }
 function renderPond(){const previousStages=new Map([...$('membersGrid').querySelectorAll('[data-person]')].map(el=>[el.dataset.person,Number(el.dataset.stage)]));const sort=$('sortMembers').value;let arr=[...data.members];if(sort==='desc')arr.sort((a,b)=>pondTotal(b)-pondTotal(a));if(sort==='asc')arr.sort((a,b)=>pondTotal(a)-pondTotal(b));if(sort==='name')arr.sort((a,b)=>a.name.localeCompare(b.name,'ja'));
  $('membersGrid').innerHTML=arr.map(m=>{const total=pondTotal(m),s=stage(total,PERSONAL,5);return `<button class="lotus-person" type="button" data-stage="${s}" data-person="${esc(m.id)}" aria-label="${esc(m.name)}の詳細を開く。誘致${total}人、目標5人"><span class="lotus-name">${esc(m.name)}</span><span class="lotus-visual">${lotusSVG(s,5)}</span><span class="lotus-value">${total} <small>/ 5人</small></span><span class="lotus-caption">${s===5?'満開 ・ 目標達成':`あと${PERSONAL-total}人で満開`}</span><span class="lotus-steps">${Array.from({length:5},(_,i)=>`<i class="${i<s?'on':''}"></i>`).join('')}</span></button>`}).join('');
@@ -838,8 +922,8 @@ async function saveEditor(){
  else{audit(working,`${weekShort(w)} 誘致 ${before}→${after}人／変更 ${changes}名（体験モード）`);data=working;var localSaved=persist();}
  closeEditor();render();toast(serverMode?'共通データに保存しました':localSaved?'この端末に保存しました（体験モード）':'この画面では保存が制限されています。バックアップを利用してください');
  if(oldTotal<TARGET&&newTotal>=TARGET)celebrate('累計Vision達成！','支部の目標人数に到達しました。おめでとうございます。');
- else if(!oldWon&&newWon)celebrate('今週の目標クリア！',`${weekShort(w)}の誘致目標を達成しました。蓮がまた一輪、花開きました。`);
- else if(newFull.length)celebrate('五名達成、蓮が満開！',`${newFull[0].name}さんが個人目標を達成しました。おめでとうございます。`);
+ else if(!oldWon&&newWon)celebrate('今週の目標クリア！',`${weekShort(w)}の誘致目標を達成しました。${applauseActive()?'おめでとうございます。':'蓮がまた一輪、花開きました。'}`);
+ else if(newFull.length)celebrate(applauseActive()?'個人目標達成！':'五名達成、蓮が満開！',`${newFull[0].name}さんが個人目標を達成しました。おめでとうございます。`);
 }
 function exportData(){collect();const filename=`we-rensetsu-backup-${fmt(tokyoDate())}.json`;const blob=new Blob([JSON.stringify(working,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);toast('バックアップを保存しました')}
 function navigateWeek(offset){data.selectedWeek=moveWeek(data.selectedWeek,offset);localStorage.setItem('we-rensetsu-last-week',data.selectedWeek);persist();render()}
@@ -929,7 +1013,7 @@ function renderPond(){
  root.style.height=`${height}px`;
  const maxX=width-38;const cellW=width/cols;
  if(arr.length===0){
-  root.innerHTML=`<div class="pond-empty"><div class="lotus-empty-art">${lotusSVG(0,5)}</div><h3>成長の広場は、ここから。</h3><p>支部員の名前が登録されると、この水面に一人ひとりの蓮が浮かびます。<br>登録は責任者の編集画面から行えます。</p></div>`;
+  root.innerHTML=`<div class="pond-empty"><div class="lotus-empty-art">${lotusSVG(0,5)}</div><h3>成長の広場は、ここから。</h3><p>支部員の名前が登録されると、${applauseActive()?'ここに一人ひとりの成長が表示されます。':'この水面に一人ひとりの蓮が浮かびます。'}<br>登録は責任者の編集画面から行えます。</p></div>`;
   return;
  }
  root.innerHTML=arr.map((m,i)=>{
@@ -1085,7 +1169,8 @@ async function boot(){
    document.querySelector('#overall .overall-big small').textContent=`/ ${TARGET} 人`;
    document.querySelector('#weekly .week-below .stat:first-child small').textContent=`目標 ${TARGET} 人`;
    window.applyNationwideTheme?.(b);
-  }catch(e){console.error('初期設定の読み込み失敗',e);$('connectionWarning').hidden=false;return;}
+   applyApplauseHome(b);
+  }catch(e){if(document.documentElement.dataset.applause==='pending')delete document.documentElement.dataset.applause;console.error('初期設定の読み込み失敗',e);$('connectionWarning').hidden=false;return;}
 
   try{
    const r=await fetch('/api/state',{cache:'no-store'});
